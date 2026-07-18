@@ -21,7 +21,7 @@ A modern, browser-based remake of the classic *Where in the World is Carmen Sand
 
 ### Core loop (one case ≈ 10–15 min)
 
-1. **Case briefing** at S.U.I.T. HQ: a villain from **S.N.E.A.K.** (Sneaky Ne'er-do-wells Evading All Kapture — original org, pun-named members) has stolen something absurd (the World's Biggest Croissant, the Moon Rock Collection, the Golden Spatula). Player picks **Mango** or **Brash** (cosmetic choice + different one-liners).
+1. **Case briefing** at S.U.I.T. HQ, delivered by **General Inspector**: a villain from the books' rogues gallery (Crackerdile, Waffledile, Hookline, Slinker, Houdino, Doctor Doodledoo, …) has stolen something absurd (the World's Biggest Croissant, the Moon Rock Collection, the Golden Spatula). Player picks **Mango**, **Brash**, or **Cilantro** (cosmetic choice + different one-liners). **C-ORB** runs the dossier computer; **Sven** runs the travel desk. (Per user decision 2026-07-18: use real InvestiGators characters rather than invented ones — personal family project.)
 2. **Travel:** world map with 3 destination choices per hop. Route is 4–5 cities. Tapping the plane/travel animation is a 4-year-old moment.
 3. **In each city:** an SVG scene with 3 tappable witnesses (chef, zookeeper, pilot, mime…). Each gives:
    - a **geography clue** pointing at the next city ("She said she was off to see a tower made of iron — sounded rusty to me"), and/or
@@ -35,7 +35,7 @@ A modern, browser-based remake of the classic *Where in the World is Carmen Sand
 ### Content (all hand-written with jokes, procedurally assembled)
 
 - **~15 cities:** name, country, continent, landmark, colour palette for its SVG scene, 3 witness archetypes, 3+ geography clue variants each at two difficulty flavours (easy: "the city with the big iron tower"; harder: country/currency/language hints for the 8-year-old to grow into).
-- **8 S.N.E.A.K. villains:** pun names, 4 trait slots each (hat, pet, snack, gadget) — trait combos unique so the dossier always resolves.
+- **6-8 book villains:** 4 trait slots each (hat, pet, snack, gadget — game-invented flavour, unique combos so the dossier always resolves) plus in-character intro/arrest lines.
 - **Stolen-item bank** + intro/outro joke templates.
 
 ### Architecture
