@@ -3,7 +3,7 @@ import { STOLEN_ITEMS } from '../data/items';
 import { VILLAINS } from '../data/villains';
 import { generateCase } from '../engine/caseGenerator';
 import { makeRng } from '../engine/rng';
-import type { CaseFile, Clue } from '../engine/types';
+import type { CaseFile, Clue, Difficulty } from '../engine/types';
 
 export type Screen =
   | 'title'
@@ -20,6 +20,7 @@ export interface GameState {
   screen: Screen;
   agentId: string | null;
   seed: number;
+  difficulty: Difficulty;
   caseFile: CaseFile | null;
   /** Index of the furthest stop reached on the true route. */
   routeIndex: number;
@@ -35,7 +36,7 @@ export interface GameState {
 }
 
 export type GameAction =
-  | { type: 'START_CASE'; agentId: string; seed: number }
+  | { type: 'START_CASE'; agentId: string; seed: number; difficulty?: Difficulty }
   | { type: 'BEGIN_CHASE' }
   | { type: 'REVEAL_CLUE'; witnessId: string }
   | { type: 'GO_TO_TRAVEL' }
@@ -54,6 +55,7 @@ export const initialState: GameState = {
   screen: 'title',
   agentId: null,
   seed: 0,
+  difficulty: 'easy',
   caseFile: null,
   routeIndex: 0,
   currentCityId: null,
@@ -77,9 +79,10 @@ export function isFinalStop(state: GameState): boolean {
 export function gameReducer(state: GameState, action: GameAction): GameState {
   switch (action.type) {
     case 'START_CASE': {
+      const difficulty = action.difficulty ?? 'easy';
       const caseFile = generateCase({
         rng: makeRng(action.seed),
-        config: { routeLength: ROUTE_LENGTH, difficulty: 'easy' },
+        config: { routeLength: ROUTE_LENGTH, difficulty },
         cities: CITIES,
         villains: VILLAINS,
         items: STOLEN_ITEMS,
@@ -89,6 +92,7 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         screen: 'briefing',
         agentId: action.agentId,
         seed: action.seed,
+        difficulty,
         caseFile,
         currentCityId: caseFile.route[0].cityId,
       };

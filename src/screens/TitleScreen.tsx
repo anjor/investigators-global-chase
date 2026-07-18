@@ -1,8 +1,13 @@
+import { useState } from 'react';
 import { PLAYABLE_AGENTS } from '../data/cast';
+import type { Difficulty } from '../engine/types';
 import { useGameDispatch } from '../state/GameContext';
+import { loadSave } from '../state/persistence';
 
 export function TitleScreen() {
   const dispatch = useGameDispatch();
+  const [difficulty, setDifficulty] = useState<Difficulty>('easy');
+  const save = loadSave();
 
   return (
     <div className="screen" style={{ justifyContent: 'center', textAlign: 'center' }}>
@@ -13,6 +18,25 @@ export function TitleScreen() {
         <p style={{ marginTop: 8, opacity: 0.8 }}>
           A villain is on the run. Snacks are at stake. This is a job for S.U.I.T.!
         </p>
+        {save.casesClosed > 0 && (
+          <p style={{ marginTop: 8 }}>
+            🗂️ Cases closed: <strong>{save.casesClosed}</strong>
+            {save.bestRank && (
+              <>
+                {' '}· Best rank: <strong>{save.bestRank}</strong>
+              </>
+            )}
+          </p>
+        )}
+      </div>
+
+      <div className="button-row">
+        <button
+          style={{ minHeight: 44, fontSize: '0.95rem' }}
+          onClick={() => setDifficulty((d) => (d === 'easy' ? 'hard' : 'easy'))}
+        >
+          Clues: {difficulty === 'easy' ? '🟢 Easy-peasy' : '🟡 Tricky'}
+        </button>
       </div>
 
       <h3>Choose your agent:</h3>
@@ -22,7 +46,12 @@ export function TitleScreen() {
             key={agent.id}
             className="character-card"
             onClick={() =>
-              dispatch({ type: 'START_CASE', agentId: agent.id, seed: Date.now() % 2 ** 31 })
+              dispatch({
+                type: 'START_CASE',
+                agentId: agent.id,
+                seed: Date.now() % 2 ** 31,
+                difficulty,
+              })
             }
           >
             <span className="big-emoji">{agent.emoji}</span>

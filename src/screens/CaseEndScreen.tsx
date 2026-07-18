@@ -1,8 +1,10 @@
+import { useEffect } from 'react';
 import { AGENT_BY_ID } from '../data/cast';
 import { ITEM_BY_ID } from '../data/items';
 import { VILLAIN_BY_ID } from '../data/villains';
 import { computeRank } from '../engine/scoring';
 import { useGame, useGameDispatch } from '../state/GameContext';
+import { recordCase } from '../state/persistence';
 
 const RANK_EMOJI: Record<string, string> = {
   'S.U.I.T. Legend': '🏆',
@@ -24,6 +26,17 @@ export function CaseEndScreen() {
     warrantCorrect: caught,
     arrestFirstTap: state.arrestTaps === 0,
   });
+
+  useEffect(() => {
+    // recordCase dedupes by seed, so StrictMode double-runs are harmless.
+    recordCase({
+      seed: state.seed,
+      villainId: villain.id,
+      rank,
+      caught,
+      date: new Date().toISOString(),
+    });
+  }, [state.seed, villain.id, rank, caught]);
 
   return (
     <div className="screen" style={{ justifyContent: 'center', textAlign: 'center' }}>
