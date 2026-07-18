@@ -1,32 +1,44 @@
-# React + TypeScript + Vite
+# InvestiGators: The Great Globe Chase 🐊🕵️
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A Carmen Sandiego-style geography deduction game themed on the
+[InvestiGators](https://investigatorsbooks.com/) books, built for two kids
+(ages 8 and 4) to play together on one screen:
 
-Currently, two official plugins are available:
+- The **8-year-old** reads the witness clues, works out which city the villain
+  fled to, and narrows down the suspect in C-ORB's dossier.
+- The **4-year-old** gets the big tap moments: questioning witnesses, launching
+  the plane, and tapping the right villain in the final arrest scene.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Play as **Mango**, **Brash**, or **Cilantro**. Chase Crackerdile, Waffledile,
+Hookline, Slinker, Houdino, and Doctor Doodledoo across 15 real cities.
+General Inspector yells the briefings. Sven runs the travel desk.
 
-## React Compiler
+## Running
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev     # play at http://localhost:5173
+npm test        # engine + game-state unit tests
+npm run build   # static production build in dist/
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Works with mouse and touch; no backend — progress (cases closed, best rank)
+is saved in the browser's localStorage.
+
+## How a case works
+
+Briefing → fly between cities following geography clues → witnesses also leak
+suspect traits (headwear, sidekick, snack, gadget) → C-ORB's dossier filters
+the suspects → issue a warrant → tap the right villain in the arrest scene →
+earn a rank (Rookie → Agent → Special Agent → S.U.I.T. Legend).
+
+Cases are procedurally assembled from data in `src/data/`, so every case is a
+new route, villain, and stolen absurdity. Clue difficulty is toggleable on the
+title screen (Easy-peasy / Tricky).
+
+## Note
+
+This is a personal, non-commercial family project. InvestiGators characters
+are © John Patrick Green / First Second Books; the SVG art here is original
+cartoon work inspired by the style, not reproduced from the books. Please
+don't publish or distribute this under the InvestiGators name.

@@ -33,6 +33,11 @@ export function ArrestScreen() {
       <div className="chapter-card pop-in">🚨 Suspects spotted! 🚨</div>
       <div className="speech">
         <p>
+          <strong>A voice from the crowd:</strong> {VILLAIN_BY_ID.get(state.caseFile!.villainId)!.introLine}
+        </p>
+      </div>
+      <div className="speech">
+        <p>
           <strong>{SUPPORT_CAST.cOrb.emoji} {SUPPORT_CAST.cOrb.name}:</strong> "The warrant
           is for <strong>{warranted.name}</strong> — the one with{' '}
           <strong>{warranted.traits.hat}</strong> and <strong>{warranted.traits.pet}</strong>.

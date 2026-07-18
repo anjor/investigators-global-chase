@@ -1,3 +1,4 @@
+import { AGENT_ART } from '../art/agents';
 import { AGENT_BY_ID, SUPPORT_CAST } from '../data/cast';
 import { CITY_BY_ID } from '../data/cities';
 import { ITEM_BY_ID } from '../data/items';
@@ -9,6 +10,7 @@ export function BriefingScreen() {
   const item = ITEM_BY_ID.get(state.caseFile!.itemId)!;
   const firstCity = CITY_BY_ID.get(state.caseFile!.route[0].cityId)!;
   const agent = AGENT_BY_ID.get(state.agentId!)!;
+  const Art = AGENT_ART[agent.id];
   const gi = SUPPORT_CAST.generalInspector;
 
   return (
@@ -33,10 +35,13 @@ export function BriefingScreen() {
         </div>
       </div>
 
-      <div className="speech" style={{ background: '#eef6ff' }}>
-        <p>
-          <strong>{agent.name}:</strong> {agent.oneLiners[0]}
-        </p>
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+        {Art && <Art size={64} />}
+        <div className="speech" style={{ background: '#eef6ff', flex: 1 }}>
+          <p>
+            <strong>{agent.name}:</strong> {agent.oneLiners[0]}
+          </p>
+        </div>
       </div>
 
       <div className="button-row">
