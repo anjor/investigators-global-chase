@@ -1,9 +1,30 @@
 import { useState } from 'react';
 import { AGENT_ART, MangoArt, BrashArt } from '../art/agents';
+import { Portrait } from '../components/Portrait';
 import { PLAYABLE_AGENTS } from '../data/cast';
 import type { Difficulty } from '../engine/types';
 import { useGameDispatch } from '../state/GameContext';
 import { loadSave } from '../state/persistence';
+
+function TrioHero() {
+  const [missing, setMissing] = useState(false);
+  if (missing) {
+    return (
+      <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
+        <MangoArt size={84} />
+        <BrashArt size={84} />
+      </div>
+    );
+  }
+  return (
+    <img
+      src={`${import.meta.env.BASE_URL}art/trio.png`}
+      alt="Mango, Brash and Cilantro striking a pose"
+      style={{ maxWidth: 'min(340px, 80vw)', height: 'auto' }}
+      onError={() => setMissing(true)}
+    />
+  );
+}
 
 export function TitleScreen() {
   const dispatch = useGameDispatch();
@@ -13,12 +34,11 @@ export function TitleScreen() {
   return (
     <div className="screen" style={{ justifyContent: 'center', textAlign: 'center' }}>
       <div>
-        <div style={{ display: 'flex', justifyContent: 'center', gap: 8 }}>
-          <MangoArt size={84} />
-          <BrashArt size={84} />
-        </div>
-        <h1 style={{ fontSize: '2.6rem', letterSpacing: '0.04em' }}>InvestiGators</h1>
-        <h2 style={{ color: 'var(--suit-blue)' }}>The Great Globe Chase</h2>
+        <TrioHero />
+        <h1 style={{ fontSize: '3rem', color: 'var(--gator-green-dark)', textShadow: '3px 3px 0 rgba(29,39,51,0.2)' }}>
+          InvestiGators
+        </h1>
+        <h2 style={{ color: 'var(--suit-blue)', fontSize: '1.6rem' }}>The Great Globe Chase</h2>
         <p style={{ marginTop: 8, opacity: 0.8 }}>
           A villain is on the run. Snacks are at stake. This is a job for S.U.I.T.!
         </p>
@@ -43,9 +63,9 @@ export function TitleScreen() {
         </button>
       </div>
 
-      <h3>Choose your agent:</h3>
+      <h3 className="display" style={{ fontSize: '1.3rem' }}>Choose your agent:</h3>
       <div className="card-grid">
-        {PLAYABLE_AGENTS.map((agent) => {
+        {PLAYABLE_AGENTS.map((agent, i) => {
           const Art = AGENT_ART[agent.id];
           return (
             <button
@@ -60,7 +80,12 @@ export function TitleScreen() {
                 })
               }
             >
-              {Art ? <Art size={80} /> : <span className="big-emoji">{agent.emoji}</span>}
+              <Portrait
+                id={agent.id}
+                size={100}
+                tilt={i % 2 === 0 ? -3 : 3}
+                fallback={Art ? <Art size={80} /> : <span className="big-emoji">{agent.emoji}</span>}
+              />
               <span className="name">{agent.name}</span>
               <span className="sub">{agent.tagline}</span>
             </button>

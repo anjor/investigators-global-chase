@@ -1,4 +1,7 @@
 import { useState } from 'react';
+import { CityScene } from '../components/CityScene';
+import { EmojiSticker } from '../components/Portrait';
+import { Typewriter } from '../components/Typewriter';
 import { SUPPORT_CAST } from '../data/cast';
 import { CITY_BY_ID } from '../data/cities';
 import { DEAD_END_LINES, FINAL_CITY_LINES } from '../data/clueTemplates';
@@ -14,28 +17,22 @@ export function CityScreen() {
   const [showFact, setShowFact] = useState(false);
 
   const header = (
-    <div
-      className="screen-header"
-      style={{
-        background: city.palette.sky,
-        border: '3px solid var(--ink)',
-        borderRadius: 18,
-        padding: 14,
-      }}
-    >
-      <div className="big-emoji">{city.emoji}</div>
-      <h2>
-        {city.name}, {city.country}
-      </h2>
-      <p style={{ opacity: 0.85 }}>
-        {city.continent} · Home of {city.landmark}
-      </p>
-      <button
-        style={{ minHeight: 40, padding: '4px 12px', marginTop: 8, fontSize: '0.85rem' }}
-        onClick={() => setShowFact((f) => !f)}
-      >
-        {showFact ? city.funFact : '💡 Fun fact?'}
-      </button>
+    <div>
+      <CityScene city={city} />
+      <div className="screen-header" style={{ marginTop: 10 }}>
+        <h2 style={{ fontSize: '1.7rem' }}>
+          {city.name}, {city.country}
+        </h2>
+        <p style={{ opacity: 0.85 }}>
+          {city.continent} · Home of {city.landmark}
+        </p>
+        <button
+          style={{ minHeight: 40, padding: '4px 12px', marginTop: 6, fontSize: '0.85rem' }}
+          onClick={() => setShowFact((f) => !f)}
+        >
+          {showFact ? city.funFact : '💡 Fun fact?'}
+        </button>
+      </div>
     </div>
   );
 
@@ -45,16 +42,16 @@ export function CityScreen() {
     return (
       <div className="screen">
         {header}
-        <div className="speech wiggle">
-          <p>
-            <strong>Local citizen:</strong> "{line}"
-          </p>
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+          <EmojiSticker emoji="🤷" size={64} background="#fde8e8" />
+          <div className="speech tail-left wiggle" style={{ flex: 1 }}>
+            <p>
+              <strong>Local citizen:</strong> <Typewriter text={`"${line}"`} />
+            </p>
+          </div>
         </div>
         <div className="button-row">
-          <button
-            style={{ background: 'var(--sunny)', fontSize: '1.1rem' }}
-            onClick={() => dispatch({ type: 'FLY_BACK' })}
-          >
+          <button className="btn-yellow btn-big" onClick={() => dispatch({ type: 'FLY_BACK' })}>
             ✈️ Fly back to {backCity.name}
           </button>
         </div>
@@ -68,13 +65,14 @@ export function CityScreen() {
         <div className="chapter-card pop-in">Final Chapter: The Arrest!</div>
         {header}
         {city.witnesses.map((w, i) => (
-          <div key={w.id} className="speech">
-            <p>
-              <strong>
-                {w.emoji} {w.name} ({w.role}):
-              </strong>{' '}
-              "{FINAL_CITY_LINES[i % FINAL_CITY_LINES.length]}"
-            </p>
+          <div key={w.id} style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+            <EmojiSticker emoji={w.emoji} size={56} background="#fff7e0" />
+            <div className="speech tail-left" style={{ flex: 1 }}>
+              <p>
+                <strong>{w.name} ({w.role}):</strong>{' '}
+                <Typewriter text={`"${FINAL_CITY_LINES[i % FINAL_CITY_LINES.length]}"`} delay={i * 900} />
+              </p>
+            </div>
           </div>
         ))}
         <div className="button-row">
@@ -82,7 +80,7 @@ export function CityScreen() {
             {SUPPORT_CAST.cOrb.emoji} Dossier
           </button>
           <button
-            style={{ background: 'var(--alert-red)', color: 'white', fontSize: '1.2rem' }}
+            className="btn-red btn-big"
             disabled={!state.warrantVillainId}
             onClick={() => dispatch({ type: 'GO_TO_ARREST' })}
           >
@@ -105,24 +103,28 @@ export function CityScreen() {
         Chapter {state.routeIndex + 2}: Somewhere in {city.name}
       </div>
       {header}
-      <h3 style={{ textAlign: 'center' }}>Tap a witness to question them!</h3>
+      <h3 className="display" style={{ textAlign: 'center', fontSize: '1.15rem' }}>
+        Tap a witness to question them!
+      </h3>
       <div className="card-grid">
         {city.witnesses.map((w) => {
           const revealed = state.revealedWitnessIds.includes(w.id);
           const clue = stop.clues.find((c) => c.witnessId === w.id);
           return (
-            <div key={w.id} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            <div key={w.id} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
               <button
                 className="character-card"
                 onClick={() => dispatch({ type: 'REVEAL_CLUE', witnessId: w.id })}
               >
-                <span className="big-emoji">{w.emoji}</span>
+                <EmojiSticker emoji={w.emoji} size={64} background="#fff7e0" />
                 <span className="name">{w.name}</span>
                 <span className="sub">{w.role}</span>
               </button>
               {revealed && clue && (
-                <div className="speech pop-in">
-                  <p>"{clue.text}"</p>
+                <div className="speech tail-top pop-in">
+                  <p>
+                    <Typewriter text={`"${clue.text}"`} />
+                  </p>
                 </div>
               )}
             </div>
@@ -133,10 +135,7 @@ export function CityScreen() {
         <button onClick={() => dispatch({ type: 'OPEN_DOSSIER' })}>
           {SUPPORT_CAST.cOrb.emoji} Dossier
         </button>
-        <button
-          style={{ background: 'var(--suit-blue)', color: 'white' }}
-          onClick={() => dispatch({ type: 'GO_TO_TRAVEL' })}
-        >
+        <button className="btn-blue" onClick={() => dispatch({ type: 'GO_TO_TRAVEL' })}>
           ✈️ Travel
         </button>
       </div>

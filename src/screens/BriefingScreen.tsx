@@ -1,4 +1,6 @@
 import { AGENT_ART } from '../art/agents';
+import { Portrait, EmojiSticker } from '../components/Portrait';
+import { Typewriter } from '../components/Typewriter';
 import { AGENT_BY_ID, SUPPORT_CAST } from '../data/cast';
 import { CITY_BY_ID } from '../data/cities';
 import { ITEM_BY_ID } from '../data/items';
@@ -13,40 +15,47 @@ export function BriefingScreen() {
   const Art = AGENT_ART[agent.id];
   const gi = SUPPORT_CAST.generalInspector;
 
+  const briefing =
+    `AGENT ${agent.name.toUpperCase()}! Terrible news! Somebody has stolen ` +
+    `${item.name} ${item.emoji}! ${item.briefingJoke} Witnesses last saw the thief in ` +
+    `${firstCity.name}, ${firstCity.country} ${firstCity.emoji}. Follow the trail, gather ` +
+    `clues, and have C-ORB issue a warrant when you know who did it. NOW GO GO GO!`;
+
   return (
     <div className="screen" style={{ justifyContent: 'center' }}>
       <div className="chapter-card pop-in">Chapter 1: A Very Important Briefing</div>
 
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-        <span className="big-emoji" title={gi.name}>
-          {gi.emoji}
-        </span>
-        <div className="speech" style={{ flex: 1 }}>
+        <Portrait
+          id="general-inspector"
+          size={84}
+          fallback={<EmojiSticker emoji={gi.emoji} size={72} background="#dbeafe" />}
+        />
+        <div className="speech tail-left" style={{ flex: 1 }}>
           <p>
-            <strong>{gi.name}:</strong> "AGENT {agent.name.toUpperCase()}! Terrible news!
-            Somebody has stolen <strong>{item.name}</strong> {item.emoji}!
-          </p>
-          <p style={{ marginTop: 8 }}>{item.briefingJoke}</p>
-          <p style={{ marginTop: 8 }}>
-            Witnesses last saw the thief in <strong>{firstCity.name}, {firstCity.country}</strong>{' '}
-            {firstCity.emoji}. Follow the trail, gather clues, and have {SUPPORT_CAST.cOrb.name}{' '}
-            {SUPPORT_CAST.cOrb.emoji} issue a warrant when you know who did it. NOW GO GO GO!"
+            <strong>{gi.name}:</strong>{' '}
+            <Typewriter text={`"${briefing}"`} speed={14} />
           </p>
         </div>
       </div>
 
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
-        {Art && <Art size={64} />}
-        <div className="speech" style={{ background: '#eef6ff', flex: 1 }}>
+        <Portrait
+          id={agent.id}
+          size={72}
+          fallback={Art ? <Art size={64} /> : <EmojiSticker emoji={agent.emoji} size={64} />}
+        />
+        <div className="speech tail-left" style={{ background: '#eef6ff', flex: 1 }}>
           <p>
-            <strong>{agent.name}:</strong> {agent.oneLiners[0]}
+            <strong>{agent.name}:</strong>{' '}
+            <Typewriter text={agent.oneLiners[0]} speed={20} delay={1200} />
           </p>
         </div>
       </div>
 
       <div className="button-row">
         <button
-          style={{ background: 'var(--gator-green)', color: 'white', fontSize: '1.2rem' }}
+          className="btn-green btn-big"
           onClick={() => dispatch({ type: 'BEGIN_CHASE' })}
         >
           ✈️ Fly to {firstCity.name}!

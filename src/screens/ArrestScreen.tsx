@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { Portrait, EmojiSticker } from '../components/Portrait';
+import { Typewriter } from '../components/Typewriter';
 import { SUPPORT_CAST } from '../data/cast';
 import { VILLAINS, VILLAIN_BY_ID } from '../data/villains';
 import { makeRng, shuffle } from '../engine/rng';
@@ -8,6 +10,7 @@ export function ArrestScreen() {
   const state = useGame();
   const dispatch = useGameDispatch();
   const warranted = VILLAIN_BY_ID.get(state.warrantVillainId!)!;
+  const culprit = VILLAIN_BY_ID.get(state.caseFile!.villainId)!;
   const [wrongTapId, setWrongTapId] = useState<string | null>(null);
 
   const crowd = useMemo(() => {
@@ -31,18 +34,28 @@ export function ArrestScreen() {
   return (
     <div className="screen">
       <div className="chapter-card pop-in">🚨 Suspects spotted! 🚨</div>
+
       <div className="speech">
         <p>
-          <strong>A voice from the crowd:</strong> {VILLAIN_BY_ID.get(state.caseFile!.villainId)!.introLine}
+          <strong>A voice from the crowd:</strong> <Typewriter text={culprit.introLine} />
         </p>
       </div>
-      <div className="speech">
-        <p>
-          <strong>{SUPPORT_CAST.cOrb.emoji} {SUPPORT_CAST.cOrb.name}:</strong> "The warrant
-          is for <strong>{warranted.name}</strong> — the one with{' '}
-          <strong>{warranted.traits.hat}</strong> and <strong>{warranted.traits.pet}</strong>.
-          TAP THEM. Gently. With handcuffs."
-        </p>
+
+      <div style={{ display: 'flex', alignItems: 'flex-start', gap: 12 }}>
+        <Portrait
+          id="c-orb"
+          size={64}
+          fallback={<EmojiSticker emoji={SUPPORT_CAST.cOrb.emoji} size={56} background="#e0e7ff" />}
+        />
+        <div className="speech tail-left" style={{ flex: 1 }}>
+          <p>
+            <strong>{SUPPORT_CAST.cOrb.name}:</strong>{' '}
+            <Typewriter
+              text={`"The warrant is for ${warranted.name} — the one with ${warranted.traits.hat} and ${warranted.traits.pet}. TAP THEM. Gently. With handcuffs."`}
+              delay={800}
+            />
+          </p>
+        </div>
       </div>
 
       <div className="card-grid">
@@ -52,7 +65,11 @@ export function ArrestScreen() {
             className={`character-card${wrongTapId === v.id ? ' wiggle' : ''}`}
             onClick={() => tap(v.id)}
           >
-            <span className="big-emoji">{v.emoji}</span>
+            <Portrait
+              id={v.id}
+              size={96}
+              fallback={<EmojiSticker emoji={v.emoji} size={80} background="#fde8e8" />}
+            />
             <span className="sub">A suspicious character wearing {v.traits.hat}</span>
           </button>
         ))}
