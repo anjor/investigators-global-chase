@@ -38,7 +38,7 @@ export function TitleScreen() {
         <h1 style={{ fontSize: '3rem', color: 'var(--gator-green-dark)', textShadow: '3px 3px 0 rgba(29,39,51,0.2)' }}>
           InvestiGators
         </h1>
-        <h2 style={{ color: 'var(--suit-blue)', fontSize: '1.6rem' }}>The Great Globe Chase</h2>
+        <h2 style={{ color: 'var(--suit-blue)', fontSize: '1.6rem' }}>Global Chase</h2>
         <p style={{ marginTop: 8, opacity: 0.8 }}>
           A villain is on the run. Snacks are at stake. This is a job for S.U.I.T.!
         </p>

@@ -1,4 +1,4 @@
-# InvestiGators: The Great Globe Chase 🐊🕵️
+# InvestiGators: Global Chase 🐊🕵️
 
 A Carmen Sandiego-style geography deduction game themed on the
 [InvestiGators](https://investigatorsbooks.com/) books, built for two kids
